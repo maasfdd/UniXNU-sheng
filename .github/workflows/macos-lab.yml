@@ -146,7 +146,9 @@ jobs:
         working-directory: device
         run: |
           mkdir -p drivers/Ath12kWifi/deps
-          git clone --depth 1 --branch releng/15.1 --filter=blob:none --sparse https://github.com/freebsd/freebsd-src.git drivers/Ath12kWifi/deps/freebsd
+          if [ ! -d drivers/Ath12kWifi/deps/freebsd ]; then
+            git clone --depth 1 --branch releng/15.1 --filter=blob:none --sparse https://github.com/freebsd/freebsd-src.git drivers/Ath12kWifi/deps/freebsd
+          fi
           git -C drivers/Ath12kWifi/deps/freebsd fetch --depth 1 origin 95719d8a895bf8170851e9844d9b4092b1d2b6fe
           git -C drivers/Ath12kWifi/deps/freebsd checkout --detach 95719d8a895bf8170851e9844d9b4092b1d2b6fe
       - name: Prepare installation
